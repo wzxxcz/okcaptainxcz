@@ -24,8 +24,8 @@ jobs:
         shell: bash
 
     env:
-      # Build configuration
-      SOURCE_REPO: "wzxxcz/TV"
+      # Build configuration ←↓ 这里我只改了这两行！
+      SOURCE_REPO: "wzxxcz/okcaptainTV"
       SOURCE_BRANCH: "release"
       API_RETRY_COUNT: 3
       API_RETRY_DELAY: 5
@@ -244,9 +244,11 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.commit_info.outputs.short_hash }}
-          name: "FongMi TV APK Release ${{ steps.commit_info.outputs.short_hash }}"
+          name: "OKTV APK Release ${{ steps.commit_info.outputs.short_hash }}"
           body: |
             📱 **Build Information:**
+            - **Source:** wzxxcz/okcaptainTV
+            - **Branch:** release
             - **Commit Hash:** [`${{ steps.commit_info.outputs.short_hash }}`](https://github.com/${{ env.SOURCE_REPO }}/commit/${{ steps.commit_info.outputs.full_hash }})
             - **Commit Date:** ${{ steps.commit_info.outputs.commit_date }}
             - **Build Reason:** ${{ steps.check_build.outputs.build_reason }}
@@ -297,7 +299,7 @@ jobs:
             else
               echo "    APK Build: ⚠️ Failed (upstream source issue)"
               echo "    Release: ⏭️ Skipped due to build failure"
-              echo "    Note: The upstream FongMi/TV repository may have build issues"
+              echo "    Note: The upstream repository may have build issues"
             fi
           else
             echo "    Status: ⏭️ Build Skipped"
